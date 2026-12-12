@@ -17,7 +17,7 @@ The downloader is a Python package (`pjsk_cards_downloader/`), not a single scri
 - `__init__.py` re-exports the public API so old `import pjskCardsDownloader as dl` still works — keep re-exports in sync when adding or moving functions.
 - Module ownership: `config.py` constants, `util.py` log, `filters.py` parsing/aliases, `http.py` client/retries, `themes.py` classification + symlinks, `cards.py` tasks/download/dry-run.
 - `launcher.py` exists only as the PyInstaller entry point (a top-level script cannot use `__main__.py`'s relative imports) — don't delete it as dead code.
-- Tests stay at repo root so the documented unittest command keeps working; fixtures are offline. `README.md` is the user-facing CLI reference — update it when flags/defaults change.
+- Tests stay at repo root so the documented unittest command keeps working; fixtures are offline. `docs/index.md` is the detailed CLI reference (the top-level `README.md` is a short entry point) — update it when flags/defaults change.
 
 ## Gotchas
 
