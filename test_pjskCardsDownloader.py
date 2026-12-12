@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import pjskCardsDownloader as dl
+import pjsk_cards_downloader as dl
 
 try:
     from PIL import Image

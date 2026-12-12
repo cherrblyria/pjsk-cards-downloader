@@ -1,5 +1,5 @@
 {
-  description = "Dev shell for pjskCardsDownloader.py";
+  description = "Dev shell for pjsk-cards-downloader";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -12,7 +12,11 @@
         let pkgs = nixpkgs.legacyPackages.${system};
         in {
           default = pkgs.mkShell {
-            packages = [ pkgs.python3 pkgs.python3Packages.pillow ];
+            packages = [
+              pkgs.python3
+              pkgs.python3Packages.pillow
+              pkgs.python3Packages.pyinstaller
+            ];
           };
         });
     };
