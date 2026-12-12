@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pjsk-cards-downloader"
+# Keep in sync with pjsk_cards_downloader/config.py:VERSION.
+version = "2.0.0"
+description = "Download Project Sekai card artwork, organized by character"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+pillow = ["pillow>=10"]
+test = ["pillow>=10"]
+build = ["pyinstaller>=6,<7", "pillow>=10"]
+
+[project.scripts]
+pjsk-cards-downloader = "pjsk_cards_downloader.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pjsk_cards_downloader*"]

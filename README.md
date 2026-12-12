@@ -1,10 +1,10 @@
-# Vibe Coded Stuffs
+# pjsk-cards-downloader
 
-Small, standalone Python scripts for working with Project Sekai card assets. Both scripts use only the Python standard library — no `pip install` needed.
+A downloader for Project Sekai card artwork, with a small PNG-vs-WebP benchmark helper. The downloader is a Python package (`pjsk_cards_downloader`) with optional Pillow support for theme symlinks, and can be built into a self-contained Linux binary with PyInstaller. The benchmark helper stays standard-library-only.
 
 ## Scripts
 
-### `pjskCardsDownloader.py`
+### Downloader (`pjsk_cards_downloader`)
 
 Downloads card artwork from [sekai.best](https://sekai.best) into a folder organized by character:
 
@@ -15,43 +15,43 @@ Downloads card artwork from [sekai.best](https://sekai.best) into a folder organ
 3★ and 4★ cards get both `normal` and `after_training` variants; birthday cards (and a few special cases) get only the available variant. Already downloaded files are skipped, transient HTTP errors are retried, and cards with a future release date are ignored by default (their assets usually 404 until release).
 
 ```sh
-python3 pjskCardsDownloader.py [OUTPUT_DIR] [options]
+python3 -m pjsk_cards_downloader [OUTPUT_DIR] [options]
 ```
 
 Examples:
 
 ```sh
 # Default: 3★/4★/birthday cards into ~/Wallpapers/Project Sekai
-python3 pjskCardsDownloader.py
+python3 -m pjsk_cards_downloader
 
 # Download only 4★ and birthday cards into ./cards
-python3 pjskCardsDownloader.py ./cards -r 4 birthday
+python3 -m pjsk_cards_downloader ./cards -r 4 birthday
 
 # Everything, in PNG, with 8 parallel downloads
-python3 pjskCardsDownloader.py ./cards -r all -p -c 8
+python3 -m pjsk_cards_downloader ./cards -r all -p -c 8
 
 # Only Miku and Rin's 4★ cards
-python3 pjskCardsDownloader.py ./cards -r 4 -ch miku rin
+python3 -m pjsk_cards_downloader ./cards -r 4 -ch miku rin
 
 # All VIRTUAL SINGER cards, including spoilers
-python3 pjskCardsDownloader.py ./cards -ch piapro --include-spoilers
+python3 -m pjsk_cards_downloader ./cards -ch piapro --include-spoilers
 
 # Full names with spaces must be quoted as one argument
-python3 pjskCardsDownloader.py ./cards -ch "hinomori shiho"
+python3 -m pjsk_cards_downloader ./cards -ch "hinomori shiho"
 
 # Try a small batch, including unreleased cards
-python3 pjskCardsDownloader.py ./cards --limit 10 --include-spoilers
+python3 -m pjsk_cards_downloader ./cards --limit 10 --include-spoilers
 
 # Preview a filtered run without downloading anything
-python3 pjskCardsDownloader.py ./cards -r 4 -ch ln --dry-run
+python3 -m pjsk_cards_downloader ./cards -r 4 -ch ln --dry-run
 
 # Keep wallpapers in place, add Dark/Light symlinks for wallpaper pickers
-python3 pjskCardsDownloader.py --split-by-theme
+python3 -m pjsk_cards_downloader --split-by-theme
 
 # Discover characters, IDs, aliases and units
-python3 pjskCardsDownloader.py --list-characters
-python3 pjskCardsDownloader.py --list-characters miku piapro
-python3 pjskCardsDownloader.py --list-units
+python3 -m pjsk_cards_downloader --list-characters
+python3 -m pjsk_cards_downloader --list-characters miku piapro
+python3 -m pjsk_cards_downloader --list-units
 ```
 
 | Option | Description |
@@ -93,7 +93,7 @@ Characters are selected by exact token; a shared surname such as `hinomori` is r
 
 The theme is decided by average luminance: clearly dark images go to `Dark/`, clearly light images to `Light/`, and borderline images are linked in **both** folders. Images that already exist are classified from the local file, so enabling the feature later does not re-download anything. `--dry-run --split-by-theme` reports the theme of existing files without creating symlinks.
 
-Pillow is only required for this opt-in feature; normal downloads still use the standard library. The dev shell includes it (`nix develop`), or install it with `python3 -m pip install --user pillow`.
+Pillow is only required for this opt-in feature when running from source; normal downloads still use the standard library. The dev shell includes it (`nix develop`), or install it with `python3 -m pip install -e ".[pillow]"`. The PyInstaller binary bundles Pillow, so `--split-by-theme` works there without installing anything.
 
 Re-run the script later to pick up cards whose assets were not uploaded yet.
 
@@ -122,10 +122,36 @@ python3 pjskImageBenchmark.py -n 5 --variant after_training
 
 ## Setup
 
-Requires Python 3 and an internet connection. With Nix, you can enter the provided dev shell:
+Requires Python 3.9+ and an internet connection. From source:
+
+```sh
+python3 -m pip install -e .            # downloader only
+python3 -m pip install -e ".[pillow]"  # with --split-by-theme support
+python3 -m pjsk_cards_downloader --help
+```
+
+With Nix, the dev shell includes Python, Pillow and PyInstaller:
 
 ```sh
 nix develop
+```
+
+### Building the Linux binary
+
+The onefile binary bundles Pillow, so it needs no Python installation on the target machine:
+
+```sh
+python3 -m pip install -e ".[build]"
+python3 -m PyInstaller --noconfirm --clean pjsk-cards-downloader.spec
+./dist/pjsk-cards-downloader --version
+```
+
+Pushing a `v*` tag builds the binary in GitHub Actions and attaches it to the release. You can also trigger the workflow manually.
+
+### Tests
+
+```sh
+python3 -m unittest test_pjskCardsDownloader
 ```
 
 ## Data sources
