@@ -22,7 +22,7 @@ import urllib.request
 CARDS_URL = "https://sekai-world.github.io/sekai-master-db-diff/cards.json"
 
 ASSET_BASE = "https://storage.sekai.best/sekai-jp-assets"
-USER_AGENT = "sekai-image-benchmark/1.0"
+USER_AGENT = "Mozilla/5.0 (compatible; pjsk-image-benchmark/1.0)"
 
 
 def fetch_json(url, timeout=60):

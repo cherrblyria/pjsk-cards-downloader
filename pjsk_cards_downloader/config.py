@@ -9,7 +9,7 @@ CHARACTERS_URL = (
     "https://sekai-world.github.io/sekai-master-db-diff/gameCharacters.json"
 )
 ASSET_BASE = "https://storage.sekai.best/sekai-jp-assets"
-USER_AGENT = "sekai-card-downloader/1.0"
+USER_AGENT = "Mozilla/5.0 (compatible; pjsk-cards-downloader/2.0.0)"
 
 RARITY_LABELS = {
     "rarity_1": "1*",
